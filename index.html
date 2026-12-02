@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: title and description show up in Google and link previews -->
+<title>Your Name – Web Developer</title>
+<meta name="description" content="Portfolio of Your Name, a web developer who builds fast, clear websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1EFF8; --ink:#1A1840; --muted:#5C5A7E; --line:#D5D1E8;
+  --accent:#2F3BFF; --hi:#FFD84D;
+  --display:"Bricolage Grotesque",Georgia,"Times New Roman",serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#12112B; --ink:#EFEDFB; --muted:#A5A2CC; --line:#2E2C5A; --accent:#8D95FF; --hi:#FFD84D}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+nav .logo{font:800 1.1rem var(--display);text-decoration:none}
+nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+
+/* Hero: the one memorable element is the oversized name */
+.hero{padding:5rem 0 4rem}
+.hero h1{font:800 clamp(3.5rem,13vw,9.5rem)/.9 var(--display);letter-spacing:-.04em;margin:0 0 2rem}
+.hero h1 span{display:inline;background:linear-gradient(var(--hi),var(--hi)) 0 88%/100% .22em no-repeat}
+.hero p{max-width:34rem;font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:.8rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:500}
+.btn:hover{background:var(--accent);color:#fff}
+
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:800 1.75rem var(--display);letter-spacing:-.02em;margin:0 0 2rem}
+
+/* Projects as rows */
+.proj{display:grid;grid-template-columns:5rem 1fr auto;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.proj:first-of-type{padding-top:0}
+.proj .yr{color:var(--muted)}
+.proj h3{font:800 1.5rem var(--display);margin:0 0 .25rem;letter-spacing:-.02em}
+.proj p{margin:0;color:var(--muted);max-width:36rem}
+.proj .tags{color:var(--accent);font-weight:500;text-align:right}
+.proj:hover h3{color:var(--accent)}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.about p{margin:0 0 1rem;max-width:34rem}
+.skills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.skills li{border:1.5px solid var(--ink);border-radius:999px;padding:.25rem .9rem}
+
+.contact a.mail{font:800 clamp(1.5rem,5vw,3rem)/1.1 var(--display);letter-spacing:-.03em;text-decoration-thickness:3px;text-underline-offset:.2em}
+.links{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+
+@media (max-width:42rem){
+  .proj{grid-template-columns:1fr;gap:.25rem}
+  .proj .tags{text-align:left}
+  .about{grid-template-columns:1fr;gap:2rem}
+  nav ul{gap:1rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="#top">YN</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <!-- EDIT: your name, role and one-line intro -->
+    <h1>Your <span>Name</span></h1>
+    <p>I’m a web developer who builds fast, clear websites and apps for small teams and startups. Based in Agra, India.</p>
+    <a class="btn" href="#contact">Get in touch</a>
+  </header>
+
+  <main>
+    <section id="work">
+      <h2>Selected work</h2>
+      <!-- EDIT: replace each project. Copy one block to add more. -->
+      <a class="proj" href="https://example.com">
+        <span class="yr">2026</span>
+        <div><h3>Project One</h3><p>A short sentence on what it does and what you built.</p></div>
+        <span class="tags">React, Node.js</span>
+      </a>
+      <a class="proj" href="https://example.com">
+        <span class="yr">2025</span>
+        <div><h3>Project Two</h3><p>A short sentence on what it does and what you built.</p></div>
+        <span class="tags">Python, Django</span>
+      </a>
+      <a class="proj" href="https://example.com">
+        <span class="yr">2025</span>
+        <div><h3>Project Three</h3><p>A short sentence on what it does and what you built.</p></div>
+        <span class="tags">Next.js, Tailwind</span>
+      </a>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <!-- EDIT: write 2–3 short paragraphs about you -->
+          <p>I started building websites because I liked seeing an idea turn into something people could use. Today I focus on clean interfaces and code that is easy to maintain.</p>
+          <p>Outside of work, I like reading, cycling and learning new tools.</p>
+        </div>
+        <div>
+          <ul class="skills">
+            <li>HTML &amp; CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li><li>Python</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <!-- EDIT: your email and profile links -->
+      <a class="mail" href="mailto:you@example.com">you@example.com</a>
+      <div class="links">
+        <a href="https://github.com/yourname">GitHub</a>
+        <a href="https://linkedin.com/in/yourname">LinkedIn</a>
+        <a href="https://x.com/yourname">X</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Your Name</footer>
+</div>
+</body>
+</html>

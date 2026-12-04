@@ -1,0 +1,52 @@
+---
+import { site, has } from '../lib/config';
+---
+
+<section class="section" id="projects" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-label"><span class="prompt">$</span> ls 03_projects/</span>
+      <h2>Projects</h2>
+      <p class="section-sub">Selected things I've built — more in the works.</p>
+    </header>
+
+    <div class="projects-grid">
+      {
+        site.projects.map((proj) => {
+          const ready = has(proj.name);
+          if (!ready) {
+            return (
+              <article class="project-card placeholder">
+                <div class="project-top">
+                  <h3 class="project-name">Upcoming project</h3>
+                </div>
+                <p class="project-cta-text">Let's discuss and build something.</p>
+                <a class="project-link" href="#contact">get in touch →</a>
+              </article>
+            );
+          }
+          return (
+            <article class="project-card">
+              <div class="project-top">
+                <h3 class="project-name">{proj.name}</h3>
+                {proj.period && <span class="project-period">{proj.period}</span>}
+              </div>
+              {proj.tech && proj.tech.length > 0 && (
+                <div class="project-tags">
+                  {proj.tech.map((t) => (
+                    <span class="chip">{t}</span>
+                  ))}
+                </div>
+              )}
+              <ul>
+                {proj.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { site } from '../lib/config';
+---
+
+<section class="section" id="achievements" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-label"><span class="prompt">$</span> cat 06_achievements.md</span>
+      <h2>Achievements</h2>
+    </header>
+
+    <ul class="achievements">
+      {
+        site.achievements.map((a) => (
+          <li>
+            <span class="marker">▸</span>
+            <span>
+              <span class="ach-title">{a.title}</span>
+              {a.org && <span class="ach-meta"> — {a.org}</span>}
+              {a.date && <span class="ach-org"> · {a.date}</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

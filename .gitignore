@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# environment (root-level only — public/.env is an intentional honeypot)
+/.env
+/.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

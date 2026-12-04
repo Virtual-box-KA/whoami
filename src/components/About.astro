@@ -1,0 +1,40 @@
+---
+import { site, has, asset } from '../lib/config';
+
+const photo = asset(site.personal.photo);
+const showPhoto = has(site.personal.photo);
+---
+
+<section class="section" id="about" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-label"><span class="prompt">$</span> cat 01_about.md</span>
+      <h2>About</h2>
+    </header>
+
+    <div class={`about-grid${showPhoto ? '' : ' about-grid--full'}`}>
+      <div class="about-copy">
+        {
+          site.about.paragraphs.map((para) => <p>{para}</p>)
+        }
+        <div class="facts">
+          {
+            site.about.quickFacts.map((fact) => (
+              <div class="fact">
+                <span class="fact-label">{fact.label}</span>
+                <span class="fact-value">{fact.value}</span>
+                {fact.note && <span class="fact-note">{fact.note}</span>}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      {showPhoto && (
+        <div class="about-photo">
+          <img src={photo} alt={site.personal.fullName} width="340" height="340" loading="lazy" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

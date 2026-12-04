@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, has, url } from '../lib/config';
+
+const email = has(site.personal.email) ? site.personal.email : '';
+const linkedin = url(site.personal.linkedin);
+const github = url(site.personal.github);
+---
+
+<Base title={`admin — ${site.personal.fullName}`} noindex>
+  <div class="admin-wrap">
+    <div class="admin-terminal">
+      <div class="admin-head">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="admin-title">root@portfolio: ~/admin</span>
+      </div>
+      <div class="admin-body" id="admin-body">
+        <pre class="admin-banner">ACCESS RESTRICTED
+─────────────────────
+This system is monitored.
+All activity is logged.</pre>
+
+        <form id="admin-form" class="admin-form" autocomplete="off">
+          <label for="admin-user">username</label>
+          <input id="admin-user" type="text" name="user" placeholder="admin" autocomplete="off" />
+          <label for="admin-pass">password</label>
+          <input id="admin-pass" type="password" name="pass" placeholder="••••••••" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">login →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script define:vars={{ email, linkedin, github }}>
+  const form = document.getElementById('admin-form');
+  const body = document.getElementById('admin-body');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const links = [];
+    if (email) links.push(`<a class="btn btn-primary" href="mailto:${email}">Email me</a>`);
+    if (linkedin) links.push(`<a class="btn btn-secondary" href="${linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>`);
+    if (github) links.push(`<a class="btn btn-secondary" href="${github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`);
+
+    body.innerHTML = `
+      <pre class="admin-banner green">&gt; login successful.
+&gt; ...but there's nothing here.
+&gt; this is a static website. :)</pre>
+      <p class="admin-msg">If you're trying this, I'd love to connect over a chat.</p>
+      <div class="admin-actions">${links.join('')}</div>
+      <button id="rickroll" class="btn btn-ghost" type="button">click if you insist 🎶</button>
+      <div class="rickroll-wrap" id="rickroll-wrap"></div>
+    `;
+
+    document.getElementById('rickroll')?.addEventListener('click', () => {
+      const wrap = document.getElementById('rickroll-wrap');
+      wrap.innerHTML =
+        '<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="Never Gonna Give You Up" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    });
+  });
+</script>

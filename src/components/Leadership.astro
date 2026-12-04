@@ -1,0 +1,31 @@
+---
+import { site } from '../lib/config';
+---
+
+<section class="section" id="leadership" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-label"><span class="prompt">$</span> cat 07_leadership.md</span>
+      <h2>Leadership &amp; Activities</h2>
+    </header>
+
+    <div class="timeline">
+      {
+        site.leadership.map((item) => (
+          <article class="tl-item">
+            <div class="tl-head">
+              <h3 class="tl-title">{item.role}</h3>
+              <span class="tl-org">{item.org}</span>
+            </div>
+            <div class="tl-meta">{item.period}</div>
+            <ul>
+              {item.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

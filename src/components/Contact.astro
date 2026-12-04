@@ -1,0 +1,46 @@
+---
+import { site, has, asset, url } from '../lib/config';
+
+const p = site.personal;
+const showEmail = has(p.email);
+const showLinkedin = has(p.linkedin);
+const showGithub = has(p.github);
+const showResume = has(p.resume);
+const resume = asset(p.resume);
+---
+
+<section class="section" id="contact" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-label"><span class="prompt">$</span> cat 09_contact.md</span>
+      <h2>Contact</h2>
+    </header>
+
+    <p class="contact-line">{site.contact.line}</p>
+
+    {showEmail && (
+      <a class="contact-email" href={`mailto:${p.email}`}>{p.email}</a>
+    )}
+
+    <div class="contact-actions">
+      {showEmail && (
+        <a class="btn btn-primary" href={`mailto:${p.email}`}>Email me</a>
+      )}
+      {showLinkedin && (
+        <a class="btn btn-secondary" href={url(p.linkedin)} target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+      )}
+      {showGithub && (
+        <a class="btn btn-secondary" href={url(p.github)} target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      )}
+      {showResume && (
+        <a class="btn btn-ghost" href={resume} download>
+          Download Resume ↓
+        </a>
+      )}
+    </div>
+  </div>
+</section>

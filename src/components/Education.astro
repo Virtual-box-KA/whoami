@@ -1,0 +1,34 @@
+---
+import { site } from '../lib/config';
+
+const edu = site.education;
+---
+
+<section class="section" id="education" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-label"><span class="prompt">$</span> cat 08_education.md</span>
+      <h2>Education</h2>
+    </header>
+
+    <div class="edu-card">
+      <div>
+        <h3>{edu.degree}</h3>
+        <div class="edu-school">
+          {edu.university}, {edu.city}
+        </div>
+      </div>
+      <span class="edu-period">{edu.period}</span>
+      {edu.coursework && edu.coursework.length > 0 && (
+        <div class="edu-coursework">
+          <span class="lbl">Relevant coursework</span>
+          <div class="skill-chips">
+            {edu.coursework.map((c) => (
+              <span class="skill-chip">{c}</span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

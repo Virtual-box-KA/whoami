@@ -1,0 +1,23 @@
+---
+import { site } from '../lib/config';
+
+const p = site.patent;
+---
+
+<section class="section" id="patent" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-label"><span class="prompt">$</span> cat 03b_patent.md</span>
+      <h2>Patent</h2>
+    </header>
+
+    <div class="patent">
+      <span class="patent-badge">● Published Indian Patent — Co-inventor</span>
+      <h3>{p.title}</h3>
+      <p class="patent-meta">
+        {p.year} · Application No. {p.number}
+      </p>
+      <p>{p.description}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,296 @@
+---
+import '../styles/global.css';
+import { site, has, url } from '../lib/config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = site.meta.title,
+  description = site.meta.description,
+  noindex = false
+} = Astro.props;
+
+const siteUrl = (site.meta.siteUrl || 'https://example.com').replace(/\/+$/, '');
+const pathname = Astro.url.pathname;
+const canonical = siteUrl + pathname;
+const fullName = site.personal.fullName;
+const email = site.personal.email;
+const linkedin = site.personal.linkedin;
+const github = site.personal.github;
+const photo = site.personal.photo;
+const ogImage = has(photo) ? (photo.startsWith('http') ? photo : siteUrl + photo) : '';
+
+// Accent colour, injected last so it overrides the CSS defaults cleanly.
+const accentDark = site.meta.accent;
+const accentLight = site.meta.accentOnLight || site.meta.accent;
+const accentCss = `:root{--accent:${accentDark};} :root[data-theme='light']{--accent:${accentLight};}`;
+
+const navItems = [
+  { href: '#about', label: 'About', num: '01' },
+  { href: '#experience', label: 'Experience', num: '02' },
+  { href: '#projects', label: 'Projects', num: '03' },
+  { href: '#skills', label: 'Skills', num: '04' },
+  { href: '#certifications', label: 'Certifications', num: '05' },
+  { href: '#contact', label: 'Contact', num: '06' }
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: fullName,
+  jobTitle: site.personal.tagline,
+  email: has(email) ? email : undefined,
+  url: siteUrl,
+  ...(has(linkedin) || has(github)
+    ? {
+        sameAs: [
+          has(linkedin) ? url(linkedin) : null,
+          has(github) ? url(github) : null
+        ].filter(Boolean)
+      }
+    : {})
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="author" content={fullName} />
+    <meta name="theme-color" content="#0d1117" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={fullName} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme: dark by default, persist choice, avoid flash -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = 'dark';
+        try {
+          var s = localStorage.getItem('theme');
+          if (s === 'light' || s === 'dark') t = s;
+        } catch (e) {}
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+
+    <style set:html={accentCss}></style>
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="logo" href="#top" aria-label={fullName + ' — home'}>
+          <span class="logo-mark">{site.personal.monogram}</span>
+          <span>{fullName}</span>
+        </a>
+        <nav class="nav-right" aria-label="Primary">
+          <ul class="nav-links" id="nav-links">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a href={item.href}>
+                    <span class="nav-num">{item.num}.</span>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle colour theme"
+            aria-pressed="false"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>
+          {fullName} &copy; {new Date().getFullYear()}
+          <span class="mono" style="color: var(--muted); margin-left: 0.4rem;">— built with too much coffee</span>
+        </span>
+        <div class="footer-links">
+          {has(github) && (
+            <a href={url(github)} target="_blank" rel="noopener noreferrer">GitHub</a>
+          )}
+          {has(linkedin) && (
+            <a href={url(linkedin)} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          )}
+          {has(email) && <a href={`mailto:${email}`}>Email</a>}
+        </div>
+        <a class="back-to-top" href="#top">↑ back to top</a>
+      </div>
+    </footer>
+
+    <!-- Terminal easter-egg toast -->
+    <div class="terminal-toast" id="terminal-toast" role="status" aria-live="polite">
+      <div class="terminal">
+        <div class="terminal-head">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="term-title">sudoku@portfolio</span>
+        </div>
+        <button class="close" id="toast-close" aria-label="Dismiss">×</button>
+        <div class="terminal-body">
+          <span class="ln"><span class="p">$</span> sudo hire-me</span>
+          <span class="ln"><span class="c">> access granted.</span></span>
+          {has(email) ? (
+            <span class="ln"><span class="c">> contact:</span> <a href={`mailto:${email}`}>{email}</a></span>
+          ) : (
+            <span class="ln"><span class="c">> (fill your email in site.config.json)</span></span>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+
+      function currentTheme() {
+        return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      }
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(t === 'light'));
+        try {
+          localStorage.setItem('theme', t);
+        } catch (e) {}
+      }
+      if (toggleBtn) {
+        toggleBtn.setAttribute('aria-pressed', String(currentTheme() === 'light'));
+        toggleBtn.addEventListener('click', () => {
+          applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      // Mobile nav
+      const navToggle = document.getElementById('nav-toggle');
+      const navLinks = document.getElementById('nav-links');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const open = navLinks.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', String(open));
+        });
+        navLinks.addEventListener('click', (e) => {
+          if (e.target.closest('a')) {
+            navLinks.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Scroll reveal
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('revealed'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      }
+
+      // Terminal easter egg: type "hire" or Konami code
+      const toast = document.getElementById('terminal-toast');
+      const toastClose = document.getElementById('toast-close');
+      let hideTimer;
+      function showEgg() {
+        if (!toast) return;
+        toast.classList.add('show');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => toast.classList.remove('show'), 8000);
+      }
+      if (toastClose) {
+        toastClose.addEventListener('click', () => toast.classList.remove('show'));
+      }
+
+      const HIRE = 'hire';
+      const KONAMI = 'arrowuparrowuparrowdownarrowdownarrowleftarrowrightarrowleftarrowrightba';
+      let buf = '';
+      let lastKey = 0;
+      window.addEventListener('keydown', (e) => {
+        const t = e.target;
+        const tag = t && t.tagName ? t.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const now = Date.now();
+        if (now - lastKey > 2500) buf = '';
+        lastKey = now;
+        buf += (e.key || '').toLowerCase();
+        if (buf.length > 60) buf = buf.slice(-60);
+        if (buf.endsWith(HIRE) || buf.endsWith(KONAMI)) {
+          buf = '';
+          showEgg();
+        }
+      });
+    </script>
+  </body>
+</html>

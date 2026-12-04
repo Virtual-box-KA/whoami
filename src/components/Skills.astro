@@ -1,0 +1,34 @@
+---
+import { site } from '../lib/config';
+---
+
+<section class="section" id="skills" data-reveal>
+  <div class="container">
+    <header class="section-head">
+      <span class="section-label"><span class="prompt">$</span> cat 04_skills.md</span>
+      <h2>Skills</h2>
+    </header>
+
+    <div class="skills-list">
+      {
+        site.skills.map((group) => (
+          <div class="skill-group">
+            <span class="skill-group-name">{group.group}</span>
+            <div>
+              <div class="skill-chips">
+                {group.items.map((item) => (
+                  <span class="skill-chip">{item}</span>
+                ))}
+              </div>
+              {group.joke && (
+                <p class="skill-joke">
+                  <span class="p">$</span> {group.joke}
+                </p>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

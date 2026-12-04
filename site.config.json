@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "Keshav Agarwal — Cybersecurity, Forensics & Cloud",
+    "description": "Portfolio of Keshav Agarwal, a third-year B.Tech (CSE, AI & ML) student building forensic tools, secure infrastructure and cloud systems. Open to internships in cybersecurity, networking, forensics and cloud engineering.",
+    "siteUrl": "https://example.com",
+    "accent": "#4ade80",
+    "accentOnLight": "#16a34a"
+  },
+  "personal": {
+    "fullName": "Keshav Agarwal",
+    "monogram": "Y",
+    "tagline": "Cybersecurity | Digital Forensics | Cloud & Infrastructure",
+    "location": "Ghaziabad, India",
+    "email": "keshav.4n6@gmail.com",
+    "phone": "+91 99973 09535",
+    "showPhone": false,
+    "linkedin": "https://linkedin.com/in/ka0211/",
+    "github": "https://github.com/Virtual-box-KA/",
+    "photo": "/photo.jpg",  
+    "resume": "/resume.pdf",
+    "pitch": "Third-year B.Tech (CSE, AI & ML) student building forensic tools, secure infrastructure and cloud systems."
+  },
+  "education": {
+    "university": "KIET Deemed to be University",
+    "city": "Ghaziabad",
+    "degree": "B.Tech CSE (AI & ML)",
+    "period": "Sep 2024 — May 2028",
+    "coursework": ["Machine Learning", "Computer Networks", "Operating Systems", "Data Structures"]
+  },
+  "about": {
+    "paragraphs": [
+      "Third-year B.Tech CSE (AI & ML) student at KIET Deemed to be University, Ghaziabad, working in cybersecurity, digital forensics and cloud engineering since first year.",
+      "Founding developer of an in-house forensic imaging and acquisition platform during an internship. Interned with a police cyber cell on real forensics and OSINT cases. AWS certified (Solutions Architect Associate, Cloud Practitioner). Co-inventor on a published Indian patent. President of Centre of Excellence for Cyber Security & VOID Society, organising CTFs.",
+      "Currently open to internships in cybersecurity, networking, forensics and cloud engineering."
+    ],
+    "quickFacts": [
+      { "label": "CGPA", "value": "8.45 / 10", "note": "up to 4th semester" },
+      { "label": "Scholar", "value": "Reliance Foundation Undergraduate Scholar", "note": "2024-25 cohort — one of 5,000 selected nationwide" }
+    ]
+  },
+  "experience": [
+    {
+      "title": "CTF Operations & Technical Intern",
+      "org": "Centre of Excellence for Cybersecurity, KIET Deemed to be University",
+      "location": "Ghaziabad",
+      "period": "Nov 2026",
+      "bullets": [
+        "Designed and deployed an isolated data centre for an offline CTF, integrating Proxmox VE, OPNsense and Juniper switches, with multiple VMs on physical hardware.",
+        "Configured Juniper switches with VLANs and inter-VLAN routing to segment the network.",
+        "Implemented OPNsense firewall rules, NAT and DHCP to enforce access control and restrict teams to their intended challenge scope.",
+        "Integrated 15 physical PCs with the virtualised infrastructure and resolved network issues in real time to maximise availability."
+      ]
+    },
+    {
+      "title": "Digital Forensics Intern",
+      "org": "Cybrient Cyber Security Solutions Pvt. Ltd.",
+      "location": "Mohali",
+      "period": "May 2026 — Oct 2026",
+      "bullets": [
+        "Founding developer of an in-house platform for forensic imaging, evidence acquisition, preservation and analysis, built from scratch to deployment.",
+        "Designed evidence-integrity checks (hash verification, audit logging) to keep the chain of custody admissible.",
+        "Provided remote backend and technical support to forensic teams at case sites across India."
+      ]
+    },
+    {
+      "title": "Cybersecurity Intern",
+      "org": "Amroha Police Cyber Security Internship Program (APCSIP'25)",
+      "location": "Amroha",
+      "period": "Jun 2025",
+      "bullets": [
+        "Worked on real case studies in cyber forensics, OSINT, VAPT, dark-web investigation and cryptocurrency tracing under police mentorship.",
+        "Placed 4th of 100 participants in the program's CTF."
+      ]
+    },
+    {
+      "title": "Cybersecurity Intern",
+      "org": "Cybitude Tech LLP",
+      "location": "Remote",
+      "period": "Mar 2024 — Apr 2024",
+      "bullets": [
+        "Trained in VAPT methodology: reconnaissance, scanning, exploitation, reporting.",
+        "Provided actionable remediation guidance to improve security posture."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "ATLAS — Forensic Evidence Indexing & Search Platform",
+      "tech": ["Go", "SQLite", "Libewf", "ONNX"],
+      "period": "Jun 2026 — Oct 2026",
+      "link": "{{ATLAS_REPO_URL}}",
+      "bullets": [
+        "Single-binary forensic investigation tool in pure Go that indexes seized evidence (E01 images, mounted drives, folders) for millisecond keyword search instead of hours of re-scanning.",
+        "Concurrent ingestion pipeline with goroutines and channels; diagnosed a SQLite FTS5 write bottleneck and a LastInsertId bug.",
+        "Embedded ONNX models for on-device image classification; WinSxS manifest parsing to whitelist Windows system files without skipping user-placed evidence."
+      ]
+    },
+    {
+      "name": "{{OPTIONAL_PROJECT_2}}",
+      "tech": ["FastAPI", "Role-based access"],
+      "period": "",
+      "link": "{{PROJECT_2_URL}}",
+      "bullets": [
+        "Add more cards here — e.g. a FastAPI ticket-management system with role-based access control."
+      ]
+    }
+  ],
+  "patent": {
+    "title": "Decentralized IPv6 Prefix-Ring File Sharing System with Adaptive Peer Role Management",
+    "year": "2026",
+    "number": "202611089705",
+    "description": "A decentralized file-sharing system using IPv6, with adaptive peer nodes, prefix-based locality rings and efficient content discovery for secure, scalable, serverless file transfers."
+  },
+  "skills": [
+    { "group": "Languages", "items": ["Java", "Python", "C/C++", "SQL (Postgres)", "Go", "Bash"] },
+    { "group": "Frameworks", "items": ["Socket.IO", "FastAPI"] },
+    { "group": "Networking & Infrastructure", "items": ["Proxmox VE", "OPNsense", "Juniper", "VLANs", "Inter-VLAN Routing", "NAT", "DHCP"] },
+    { "group": "Cloud", "items": ["AWS"], "joke": "did you terminate your EC2 instance?" },
+    { "group": "Developer Tools", "items": ["Git", "Docker", "VS Code", "PyCharm", "IntelliJ", "Kali Linux"] },
+    { "group": "Security", "items": ["OSINT", "VAPT", "Network Pentesting", "Ethical Hacking", "Windows Forensics", "Email Forensics"] },
+    { "group": "DFIR", "items": ["FTK Imager", "UFED", "Oxygen", "MOBILedit Forensics", "Autopsy", "Network Forensics", "Volatility", "Redline"] }
+  ],
+  "certifications": [
+    { "name": "AWS Certified Solutions Architect — Associate", "date": "May 2026", "credentialUrl": "{{AWS_SAA_CREDENTIAL_URL}}" },
+    { "name": "AWS Certified Cloud Practitioner", "date": "Nov 2025", "credentialUrl": "{{AWS_CCP_CREDENTIAL_URL}}" }
+  ],
+  "achievements": [
+    { "title": "Winner, Offline Attack-Defence CTF", "org": "KIET Deemed to be University", "date": "Sep 2025" },
+    { "title": "Best Project Award", "org": "Dept. of CSE (AI&ML), KIET Deemed to be University", "date": "Sep 2025" },
+    { "title": "Winner, Innotech'25 Tech Fest (Departmental Round), KIET Deemed to be University", "org": "", "date": "Nov 2025" },
+    { "title": "4th of 100, CTF at Amroha Police Cyber Security Internship Program", "org": "", "date": "Jun 2025" }
+  ],
+  "leadership": [
+    {
+      "role": "Volunteer / Operator",
+      "org": "BSides Delhi",
+      "period": "Oct 2026 — Present",
+      "bullets": ["Supported event operations, coordination and sponsorship management for the cybersecurity community."]
+    },
+    {
+      "role": "President",
+      "org": "CoE for Cybersecurity & Void Society, {{UNIVERSITY}}",
+      "period": "Aug 2025 — Present",
+      "bullets": [
+        "Organised VOID CTF, a nationwide online CTF with 500+ participants; secured sponsorship worth INR 10 lakh; led end-to-end planning and execution.",
+        "Designed challenges across digital forensics, steganography, web security and OSINT (USB keyboard-capture analysis, SSTV audio decoding).",
+        "Mentored 3 international AIESEC interns over a 6-week program (Aug–Sep 2026) in digital forensics, SOC operations and bug bounty.",
+        "Ran cybersecurity bootcamps and awareness sessions for students, faculty and school students."
+      ]
+    },
+    {
+      "role": "Technical Lead, Team Incredibles",
+      "org": "SAEKIET (SAE India Collegiate Club)",
+      "period": "Sep 2024 — Apr 2025",
+      "bullets": [
+        "Led technical efforts for ESVC 3000 (2025), contributing to a 3rd-place national finish; worked on EV mechanical components, AutoCAD, machining and ADAS."
+      ]
+    }
+  ],
+  "contact": {
+    "line": "Open to internships in cybersecurity, networking, forensics and cloud engineering."
+  }
+}

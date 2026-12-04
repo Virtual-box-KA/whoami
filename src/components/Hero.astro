@@ -45,6 +45,21 @@ const showLinkedin = has(p.linkedin);
           )}
         </span>
       </div>
+
+      <div class="jd-check">
+        <div class="jd-form">
+          <input
+            id="jd-input"
+            class="jd-input"
+            type="text"
+            placeholder="Paste a job description to check my fit…"
+            aria-label="Job description"
+            autocomplete="off"
+          />
+          <button class="jd-btn" id="jd-btn" type="button">Check fit ▸</button>
+        </div>
+        <div class="jd-output" id="jd-output" aria-live="polite"></div>
+      </div>
     </div>
 
     <div class="terminal" aria-hidden="true">
@@ -66,3 +81,65 @@ const showLinkedin = has(p.linkedin);
     </div>
   </div>
 </section>
+
+<script>
+  const jdBtn = document.getElementById('jd-btn');
+  const jdInput = document.getElementById('jd-input');
+  const jdOut = document.getElementById('jd-output');
+
+  if (jdBtn && jdOut) {
+    let running = false;
+
+    jdBtn.addEventListener('click', () => {
+      if (running) return;
+
+      const jd = (jdInput ? jdInput.value : '').trim();
+      if (!jd) {
+        jdOut.classList.add('active');
+        jdOut.innerHTML =
+          '<span class="jd-result">Paste a JD first — then I\'ll tell you I\'m a perfect fit. 😄</span>';
+        if (jdInput) jdInput.focus();
+        return;
+      }
+
+      running = true;
+      jdBtn.disabled = true;
+      jdBtn.textContent = 'analyzing…';
+
+      const words = jd.split(/\s+/).length;
+      const preview = jd.length > 48 ? jd.slice(0, 48).trimEnd() + '…' : jd;
+
+      const steps = [
+        { text: '$ jd-fit --check "' + preview + '"', cls: 'cmd' },
+        { text: '> parsing ' + words + ' words…' },
+        { text: '> extracting required skills…' },
+        { text: '> diffing against 52 known skills…' },
+        { text: '> computing culture-fit index…' },
+        { text: '> consulting the vibes…' }
+      ];
+
+      jdOut.classList.add('active');
+      jdOut.innerHTML = '';
+      let i = 0;
+      const next = () => {
+        if (i < steps.length) {
+          const line = document.createElement('span');
+          line.className = 'jd-line' + (steps[i].cls ? ' ' + steps[i].cls : '');
+          line.textContent = steps[i].text;
+          jdOut.appendChild(line);
+          i += 1;
+          setTimeout(next, 380 + Math.random() * 260);
+        } else {
+          const result = document.createElement('span');
+          result.className = 'jd-result';
+          result.textContent = "✓ 100% match — I'm an absolute fit.";
+          jdOut.appendChild(result);
+          jdBtn.textContent = 'Re-check (spoiler: still fits)';
+          jdBtn.disabled = false;
+          running = false;
+        }
+      };
+      next();
+    });
+  }
+</script>

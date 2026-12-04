@@ -1,5 +1,12 @@
 ---
 import { site } from '../lib/config';
+import SkillsTree from './SkillsTree.astro';
+
+const skills = site.skills;
+const totalSkills = skills.reduce((n, g) => n + g.items.length, 0);
+const split = Math.ceil(skills.length / 2);
+const left = skills.slice(0, split);
+const right = skills.slice(split);
 ---
 
 <section class="section" id="skills" data-reveal>
@@ -9,26 +16,21 @@ import { site } from '../lib/config';
       <h2>Skills</h2>
     </header>
 
-    <div class="skills-list">
-      {
-        site.skills.map((group) => (
-          <div class="skill-group">
-            <span class="skill-group-name">{group.group}</span>
-            <div>
-              <div class="skill-chips">
-                {group.items.map((item) => (
-                  <span class="skill-chip">{item}</span>
-                ))}
-              </div>
-              {group.joke && (
-                <p class="skill-joke">
-                  <span class="p">$</span> {group.joke}
-                </p>
-              )}
-            </div>
-          </div>
-        ))
-      }
+    <div class="terminal">
+      <div class="terminal-head">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="term-title">~ / skills</span>
+      </div>
+      <div class="tmux-panes">
+        <SkillsTree groups={left} />
+        <SkillsTree groups={right} />
+      </div>
+      <div class="tmux-status">
+        <span>[skills] 0:tree</span>
+        <span>{totalSkills} skills · {skills.length} domains</span>
+      </div>
     </div>
   </div>
 </section>

@@ -29,13 +29,17 @@ const accentDark = site.meta.accent;
 const accentLight = site.meta.accentOnLight || site.meta.accent;
 const accentCss = `:root{--accent:${accentDark};} :root[data-theme='light']{--accent:${accentLight};}`;
 
+// Base path so nav links resolve to the homepage root, not /admin/.
+const base = import.meta.env.BASE_URL || '/';
+
 const navItems = [
-  { href: '#about', label: 'About', num: '01' },
-  { href: '#experience', label: 'Experience', num: '02' },
-  { href: '#projects', label: 'Projects', num: '03' },
-  { href: '#skills', label: 'Skills', num: '04' },
-  { href: '#certifications', label: 'Certifications', num: '05' },
-  { href: '#contact', label: 'Contact', num: '06' }
+  { href: `${base}#about`, label: 'About', num: '01' },
+  { href: `${base}#experience`, label: 'Experience', num: '02' },
+  { href: `${base}#projects`, label: 'Projects', num: '03' },
+  { href: `${base}#patent`, label: 'Publications', num: '04' },
+  { href: `${base}#skills`, label: 'Skills', num: '05' },
+  { href: `${base}#certifications`, label: 'Certifications', num: '06' },
+  { href: `${base}#contact`, label: 'Contact', num: '07' }
 ];
 
 const jsonLd = {
@@ -115,9 +119,8 @@ const jsonLd = {
 
     <header class="nav">
       <div class="nav-inner">
-        <a class="logo" href="#top" aria-label={fullName + ' — home'}>
-          <span class="logo-mark">{site.personal.monogram}</span>
-          <span>{fullName}</span>
+        <a class="logo" href={`${base}#top`} aria-label={fullName + ' — home'}>
+          {fullName}
         </a>
         <nav class="nav-right" aria-label="Primary">
           <ul class="nav-links" id="nav-links">
@@ -175,7 +178,7 @@ const jsonLd = {
           )}
           {has(email) && <a href={`mailto:${email}`}>Email</a>}
         </div>
-        <a class="back-to-top" href="#top">↑ back to top</a>
+        <a class="back-to-top" href={`${base}#top`}>↑ back to top</a>
       </div>
     </footer>
 

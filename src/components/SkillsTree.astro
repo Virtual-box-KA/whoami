@@ -1,0 +1,49 @@
+---
+type Group = { group: string; items: string[]; joke?: string };
+
+interface Props {
+  groups: Group[];
+}
+
+const { groups } = Astro.props;
+
+type Line = { prefix: string; text: string; cls: 'dir' | 'item' | 'joke'; count?: number };
+
+const lines: Line[] = [];
+groups.forEach((group, gi) => {
+  const lastGroup = gi === groups.length - 1;
+  const branch = lastGroup ? '└── ' : '├── ';
+  const cont = lastGroup ? '    ' : '│   ';
+  lines.push({ prefix: branch, text: `${group.group}/`, cls: 'dir', count: group.items.length });
+  group.items.forEach((item, ii) => {
+    const ib = ii === group.items.length - 1 ? '└── ' : '├── ';
+    lines.push({ prefix: cont + ib, text: item, cls: 'item' });
+  });
+  if (group.joke) {
+    lines.push({ prefix: cont, text: `# ${group.joke}`, cls: 'joke' });
+  }
+});
+---
+
+<div class="tmux-pane">
+  <span class="ln"><span class="p">$</span> tree skills</span>
+  <span class="ln">.</span>
+  {
+    lines.map((line) => (
+      <span class={`ln${line.cls === 'joke' ? '' : ' tline'}`}>
+        <span class="c">{line.prefix}</span>
+        {line.cls === 'dir' ? (
+          <>
+            <span class="dir">{line.text}</span>
+            {line.count != null && <span class="count"> ({line.count})</span>}
+          </>
+        ) : line.cls === 'joke' ? (
+          <span class="joke">{line.text}</span>
+        ) : (
+          line.text
+        )}
+      </span>
+    ))
+  }
+  <span class="ln"><span class="p">$</span> <span class="cursor"></span></span>
+</div>

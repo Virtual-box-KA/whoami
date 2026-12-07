@@ -53,8 +53,8 @@ This file is the **single source of truth**. Edit it, rebuild, done. You never n
 - `experience` — timeline (newest first), each with `bullets`
 - `projects` — cards with `tech`, `period`, `link`, `bullets`
 - `patent` — title / year / number / description
-- `skills` — grouped chips (add an optional `"joke": "..."` to any group)
-- `certifications` — badge cards
+- `skills` — domains shown in the interactive skill map (add an optional `"joke": "..."` to any group; it shows in the small-screen list)
+- `certifications` — ID-badge cards: `code`, `issuer`, `name`, `date`, `credentialUrl`
 - `achievements` — list
 - `leadership` — timeline
 - `education` — degree, school, period, coursework
@@ -87,8 +87,8 @@ Some personality baked in for the right audience:
 - **`/admin`** — a fake login page (not linked anywhere). Any credentials "succeed" and it replies *"If you're trying this, I'd love to connect over a chat"* with your contact buttons, plus a *"click if you insist 🎶"* button that plays Rick Astley. It's `noindex`ed so it stays out of search engines.
 - **`/.env`** — a plaintext honeypot with obviously-fake secrets and a `# nice try.` header pointing to the contact section.
 - **`sitemap.xml`** — contains an XML comment aimed at AI crawlers.
-- **Terminal easter egg** — on the homepage, type **`hire`** (or the Konami code) anywhere to pop a terminal toast.
-- **EC2 joke** — under the *Cloud* skills group: `$ aws ec2 describe-instances … did you terminate your EC2 instance?`
+- **Terminal easter egg** — type commands into the hero terminal (`help` lists them, including **`hire`**). The Konami code pops a terminal toast.
+- **EC2 joke** — under the *Cloud & Infra* skills group on small screens.
 
 ---
 

@@ -7,6 +7,20 @@ const showResume = has(p.resume);
 const showEmail = has(p.email);
 const showGithub = has(p.github);
 const showLinkedin = has(p.linkedin);
+const skillCount = site.skills.reduce((n, g) => n + g.items.length, 0);
+
+// What the hero terminal can answer. Built from site.config.json.
+const commands: Record<string, string> = {
+  'whoami': `${p.fullName}\n${p.tagline}`,
+  'cat now.txt': 'President, CoE Cybersecurity & VOID Society',
+  'ls highlights/': 'published-patent  aws-saa  aws-ccp\n500+-player-ctf   forensics-platform',
+  './apply.sh': '> open to internships: security · forensics · cloud',
+  'skills': site.skills.map((g) => `${g.group}: ${g.items.join(', ')}`).join('\n'),
+  'projects': site.projects.filter((x) => has(x.name)).map((x) => x.name).join('\n'),
+  'certs': site.certifications.map((c) => `${c.name} (${c.date})`).join('\n'),
+  'contact': [p.email, p.linkedin, p.github].filter(has).join('\n'),
+  'hire': `> access granted.${showEmail ? `\n> contact: ${p.email}` : ''}`
+};
 ---
 
 <section class="hero" id="top">
@@ -56,13 +70,13 @@ const showLinkedin = has(p.linkedin);
             aria-label="Job description"
             autocomplete="off"
           />
-          <button class="jd-btn" id="jd-btn" type="button">Check fit ▸</button>
+          <button class="jd-btn" id="jd-btn" type="button" data-skills={skillCount}>Check fit ▸</button>
         </div>
         <div class="jd-output" id="jd-output" aria-live="polite"></div>
       </div>
     </div>
 
-    <div class="terminal" aria-hidden="true">
+    <div class="terminal hero-terminal" data-commands={JSON.stringify(commands)}>
       <div class="terminal-head">
         <span class="dot"></span>
         <span class="dot"></span>
@@ -70,17 +84,78 @@ const showLinkedin = has(p.linkedin);
         <span class="term-title">~ / portfolio</span>
       </div>
       <div class="terminal-body">
-        <span class="ln"><span class="p">$</span> whoami</span>
-        <span class="ln">{p.fullName}</span>
-        <span class="ln"><span class="p">$</span> cat role.txt</span>
-        <span class="ln">{p.tagline}</span>
-        <span class="ln"><span class="p">$</span> ./apply.sh</span>
-        <span class="ln"><span class="c">> open to internships: security · forensics · cloud</span></span>
-        <span class="ln"><span class="p">$</span> <span class="cursor"></span></span>
+        <div class="term-log" role="log">
+          {['cat now.txt', 'ls highlights/', './apply.sh'].map((cmd) => (
+            <>
+              <span class="ln"><span class="p">$</span> {cmd}</span>
+              <span class={cmd === './apply.sh' ? 'ln c' : 'ln'}>{commands[cmd]}</span>
+            </>
+          ))}
+          <span class="ln c">type "help" and press Enter</span>
+        </div>
+        <form class="term-prompt">
+          <span class="p">$</span>
+          <input type="text" aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" />
+        </form>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+  const term = document.querySelector<HTMLElement>('.hero-terminal')!;
+  const body = term.querySelector<HTMLElement>('.terminal-body')!;
+  const log = term.querySelector<HTMLElement>('.term-log')!;
+  const form = term.querySelector('form')!;
+  const field = form.querySelector('input')!;
+  const answers = new Map<string, string>(Object.entries(JSON.parse(term.dataset.commands!)));
+  const aliases: Record<string, string> = { 'ls': 'ls highlights/', 'sudo hire-me': 'hire', 'apply.sh': './apply.sh' };
+  const past: string[] = [];
+  let at = 0;
+
+  // textContent only, so whatever a visitor types is never parsed as HTML.
+  function print(text: string, cls = '') {
+    const line = document.createElement('span');
+    line.className = `ln ${cls}`;
+    line.textContent = text;
+    log.appendChild(line);
+    return line;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = field.value.trim();
+    field.value = '';
+    const echo = print(` ${raw}`);
+    const sign = document.createElement('span');
+    sign.className = 'p';
+    sign.textContent = '$';
+    echo.prepend(sign);
+    if (raw) past.push(raw);
+    at = past.length;
+
+    const typed = raw.toLowerCase();
+    const cmd = aliases[typed] ?? typed;
+    if (cmd === 'clear') log.textContent = '';
+    else if (cmd === 'help') print([...answers.keys(), 'clear'].join('\n'), 'c');
+    else if (answers.has(cmd)) print(answers.get(cmd)!);
+    else if (cmd) print(`command not found: ${raw} (try "help")`, 'c');
+    body.scrollTop = body.scrollHeight;
+  });
+
+  // Up / down recall earlier commands, like a shell.
+  field.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    at = Math.max(0, Math.min(past.length, at + (e.key === 'ArrowUp' ? -1 : 1)));
+    field.value = past[at] ?? '';
+  });
+
+  // Clicking anywhere in the window focuses the prompt, unless selecting text.
+  term.addEventListener('click', () => {
+    if (!window.getSelection()?.toString()) field.focus({ preventScroll: true });
+  });
+</script>
 
 <script>
   const jdBtn = document.getElementById('jd-btn');
@@ -113,7 +188,7 @@ const showLinkedin = has(p.linkedin);
         { text: '$ jd-fit --check "' + preview + '"', cls: 'cmd' },
         { text: '> parsing ' + words + ' words…' },
         { text: '> extracting required skills…' },
-        { text: '> diffing against 52 known skills…' },
+        { text: '> diffing against ' + jdBtn.dataset.skills + ' known skills…' },
         { text: '> computing culture-fit index…' },
         { text: '> consulting the vibes…' }
       ];

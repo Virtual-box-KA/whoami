@@ -1,36 +1,295 @@
 ---
 import { site } from '../lib/config';
-import SkillsTree from './SkillsTree.astro';
 
-const skills = site.skills;
-const totalSkills = skills.reduce((n, g) => n + g.items.length, 0);
-const split = Math.ceil(skills.length / 2);
-const left = skills.slice(0, split);
-const right = skills.slice(split);
+const groups = site.skills;
+const total = groups.reduce((n, g) => n + g.items.length, 0);
 ---
 
 <section class="section" id="skills" data-reveal>
   <div class="container">
     <header class="section-head">
-      <span class="section-label"><span class="prompt">$</span> cat 04_skills.md</span>
-      <h2>Skills</h2>
+      <span class="section-label"><span class="prompt">$</span> cat 03_skills.md</span>
+      <h2>Technical Skills</h2>
+      <p class="section-sub">{total} skills across {groups.length} domains.</p>
     </header>
 
-    <div class="terminal">
-      <div class="terminal-head">
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="term-title">~ / skills</span>
+    <div class="skill-map" data-groups={JSON.stringify(groups)}>
+      <div class="map-legend" role="group" aria-label="Highlight a skill domain">
+        {groups.map((g, i) => (
+          <button type="button" data-group={i} aria-pressed="false">{g.group}</button>
+        ))}
       </div>
-      <div class="tmux-panes">
-        <SkillsTree groups={left} />
-        <SkillsTree groups={right} />
+      <div class="map-frame">
+        <canvas aria-hidden="true"></canvas>
+        <span class="map-hint">drag any node · click a domain to focus</span>
       </div>
-      <div class="tmux-status">
-        <span>[skills] 0:tree</span>
-        <span>{totalSkills} skills · {skills.length} domains</span>
-      </div>
+    </div>
+
+    {/* Text version: shown on small screens, read by screen readers everywhere. */}
+    <div class="skill-list">
+      {groups.map((g) => (
+        <div class="skill-group">
+          <h3>{g.group}</h3>
+          <ul class="skill-chips">
+            {g.items.map((s) => <li class="skill-chip">{s}</li>)}
+          </ul>
+          {g.joke && <p class="skill-joke"># {g.joke}</p>}
+        </div>
+      ))}
     </div>
   </div>
 </section>
+
+<script>
+  type Node = {
+    label: string; g: number; kind: 'core' | 'hub' | 'leaf'; parent?: Node;
+    x: number; y: number; vx: number; vy: number; hx: number; hy: number; w: number; h: number;
+  };
+
+  const root = document.querySelector<HTMLElement>('.skill-map')!;
+  const canvas = root.querySelector('canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('.map-legend button')];
+  const groups: { group: string; items: string[] }[] = JSON.parse(root.dataset.groups!);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const make = (label: string, g: number, kind: Node['kind'], parent?: Node): Node =>
+    ({ label, g, kind, parent, x: 0, y: 0, vx: 0, vy: 0, hx: 0, hy: 0, w: 0, h: 0 });
+
+  const core = make('Skills', -1, 'core');
+  const nodes: Node[] = [core];
+  groups.forEach((group, g) => {
+    const hub = make(group.group, g, 'hub', core);
+    nodes.push(hub, ...group.items.map((s) => make(s, g, 'leaf', hub)));
+  });
+
+  let W = 0, H = 0, raf = 0, visible = false, entered = false;
+  let pinned: number | null = null;
+  let hover: Node | null = null;
+  let drag: Node | null = null;
+  let px = 0, py = 0, downX = 0, downY = 0;
+
+  const font = (n: Node) => {
+    const s = W < 1100 ? 0.9 : 1;
+    if (n.kind === 'core') return `800 ${17 * s}px Inter, system-ui, sans-serif`;
+    if (n.kind === 'hub') return `700 ${13.5 * s}px Inter, system-ui, sans-serif`;
+    return `500 ${12 * s}px "JetBrains Mono", ui-monospace, monospace`;
+  };
+
+  // Radial tree: each domain owns a sector, so branches never cross.
+  function layout() {
+    nodes.forEach((n) => {
+      ctx.font = font(n);
+      const text = ctx.measureText(n.label).width;
+      n.w = n.kind === 'core' ? text + 44 : text + (n.kind === 'hub' ? 30 : 18);
+      n.h = n.kind === 'core' ? n.w : n.kind === 'hub' ? 34 : 25;
+    });
+    const cx = W / 2, cy = H / 2;
+    const rx = W / 2 - 80, ry = H / 2 - 28;
+    core.hx = cx; core.hy = cy;
+    const weight = (g: number) => groups[g].items.length + 2;
+    const sum = groups.reduce((n, _, g) => n + weight(g), 0);
+    let start = -Math.PI * 0.62;
+    groups.forEach((group, g) => {
+      const span = (weight(g) / sum) * Math.PI * 2;
+      const family = nodes.filter((n) => n.g === g);
+      const [hub, ...leaves] = family;
+      const mid = start + span / 2;
+      hub.hx = cx + Math.cos(mid) * rx * 0.43;
+      hub.hy = cy + Math.sin(mid) * ry * 0.46;
+      leaves.forEach((leaf, i) => {
+        const a = start + span * ((i + 0.5) / leaves.length);
+        const r = [0.74, 0.99, 0.86][i % 3];
+        leaf.hx = cx + Math.cos(a) * rx * r;
+        leaf.hy = cy + Math.sin(a) * ry * r;
+      });
+      start += span;
+    });
+    separate();
+  }
+
+  // Push overlapping boxes apart along the axis that needs the least movement.
+  function separate() {
+    for (let pass = 0; pass < 400; pass++) {
+      let moved = false;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = b.hx - a.hx, dy = b.hy - a.hy;
+          const ox = (a.w + b.w) / 2 + 12 - Math.abs(dx);
+          const oy = (a.h + b.h) / 2 + 9 - Math.abs(dy);
+          if (ox <= 0 || oy <= 0) continue;
+          moved = true;
+          const sx = ox < oy ? (Math.sign(dx) || 1) * ox * 0.5 : 0;
+          const sy = ox < oy ? 0 : (Math.sign(dy) || 1) * oy * 0.5;
+          if (a !== core) { a.hx -= sx; a.hy -= sy; }
+          if (b !== core) { b.hx += sx; b.hy += sy; }
+        }
+      }
+      nodes.forEach((n) => {
+        n.hx = Math.max(n.w / 2 + 8, Math.min(W - n.w / 2 - 8, n.hx));
+        n.hy = Math.max(n.h / 2 + 8, Math.min(H - n.h / 2 - 8, n.hy));
+      });
+      if (!moved) break;
+    }
+  }
+
+  // Spring every node to its home; children follow their hub while it moves.
+  function step() {
+    let energy = 0;
+    nodes.forEach((n) => {
+      if (n === drag) {
+        n.x = Math.max(n.w / 2, Math.min(W - n.w / 2, px));
+        n.y = Math.max(n.h / 2, Math.min(H - n.h / 2, py));
+        n.vx = n.vy = 0;
+        return;
+      }
+      const p = n.parent;
+      const tx = p && p !== core ? p.x + (n.hx - p.hx) : n.hx;
+      const ty = p && p !== core ? p.y + (n.hy - p.hy) : n.hy;
+      n.vx = (n.vx + (tx - n.x) * 0.05) * 0.78;
+      n.vy = (n.vy + (ty - n.y) * 0.05) * 0.78;
+      n.x += n.vx; n.y += n.vy;
+      energy = Math.max(energy, Math.abs(n.vx) + Math.abs(n.vy), Math.abs(tx - n.x) + Math.abs(ty - n.y));
+    });
+    return energy;
+  }
+
+  function box(n: Node, fill: string, stroke: string) {
+    ctx.beginPath();
+    ctx.roundRect(n.x - n.w / 2, n.y - n.h / 2, n.w, n.h, n.kind === 'hub' ? 4 : 3);
+    ctx.fillStyle = fill; ctx.fill();
+    ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke();
+  }
+
+  function draw() {
+    // Colours come from the theme variables, so dark and light both match the page.
+    const css = getComputedStyle(root);
+    const v = (name: string) => css.getPropertyValue(name).trim();
+    const ink = v('--ink'), bg = v('--bg'), card = v('--bg-elevated'), muted = v('--muted');
+    const line = v('--line-strong'), accent = v('--accent'), onAccent = v('--accent-contrast');
+    const focus = pinned ?? (hover && hover !== core ? hover.g : null);
+    const dimmed = (n: Node) => focus !== null && n !== core && n.g !== focus;
+    ctx.clearRect(0, 0, W, H);
+
+    nodes.forEach((n) => {
+      const p = n.parent;
+      if (!p) return;
+      ctx.globalAlpha = dimmed(n) ? 0.18 : 1;
+      ctx.strokeStyle = focus !== null && n.g === focus ? accent : n.kind === 'hub' ? muted : line;
+      ctx.lineWidth = n.kind === 'hub' ? 2 : 1;
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.quadraticCurveTo((p.x + n.x) / 2, p.y + (n.y - p.y) * 0.2, n.x, n.y);
+      ctx.stroke();
+    });
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    nodes.forEach((n) => {
+      ctx.globalAlpha = dimmed(n) ? 0.25 : 1;
+      ctx.font = font(n);
+      let color = ink;
+      if (n === core) {
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.w / 2, 0, Math.PI * 2);
+        ctx.fillStyle = accent; ctx.fill();
+        color = onAccent;
+      } else if (n.kind === 'hub') {
+        const on = n.g === focus;
+        const off = dimmed(n);
+        if (off) ctx.globalAlpha = 0.45;
+        box(n, on ? accent : off ? card : ink, on ? accent : off ? line : ink);
+        color = on ? onAccent : off ? muted : bg;
+      } else {
+        const lit = hover === n;
+        box(n, lit ? accent : card, lit || n.g === focus ? accent : line);
+        color = lit ? onAccent : ink;
+      }
+      ctx.fillStyle = color;
+      ctx.fillText(n.label, n.x, n.y + 1);
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function frame() {
+    raf = 0;
+    if (!visible || !W) return;
+    const energy = step();
+    draw();
+    if (energy > 0.15 || drag) raf = requestAnimationFrame(frame);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  const snap = () => nodes.forEach((n) => { n.x = n.hx; n.y = n.hy; n.vx = n.vy = 0; });
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || (w === W && h === H)) return;
+    W = w; H = h;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layout();
+    if (entered || reduced) snap();
+    else nodes.forEach((n) => { n.x = W / 2; n.y = H / 2; });
+    draw();
+  }
+
+  function pick(x: number, y: number) {
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (Math.abs(x - n.x) <= n.w / 2 && Math.abs(y - n.y) <= n.h / 2) return n;
+    }
+    return null;
+  }
+
+  function setFocus(g: number | null) {
+    pinned = g;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.group) === g)));
+    draw();
+  }
+
+  const point = (e: PointerEvent) => {
+    const r = canvas.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top;
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    point(e);
+    downX = px; downY = py;
+    const n = pick(px, py);
+    if (n && n !== core) { drag = n; canvas.setPointerCapture(e.pointerId); kick(); }
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    point(e);
+    hover = drag ?? pick(px, py);
+    canvas.style.cursor = drag ? 'grabbing' : hover && hover !== core ? 'grab' : '';
+    if (drag) kick(); else draw();
+  });
+  canvas.addEventListener('pointerup', (e) => {
+    point(e);
+    const tap = Math.hypot(px - downX, py - downY) < 6;
+    if (tap) {
+      const n = pick(px, py);
+      setFocus(n?.kind === 'hub' && pinned !== n.g ? n.g : null);
+    }
+    drag = null;
+    kick();
+  });
+  canvas.addEventListener('pointercancel', () => { drag = null; hover = null; kick(); });
+  canvas.addEventListener('pointerleave', () => { hover = null; draw(); });
+
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const g = Number(b.dataset.group);
+    setFocus(pinned === g ? null : g);
+  }));
+
+  new ResizeObserver(resize).observe(canvas);
+  new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) { entered = true; kick(); }
+  }, { threshold: 0.15 }).observe(canvas);
+
+  // Re-measure once web fonts arrive, otherwise boxes are sized for fallbacks.
+  document.fonts?.ready.then(() => { W = 0; resize(); kick(); });
+</script>

@@ -1,11 +1,11 @@
 ---
-import { site, has } from '../lib/config';
+import { site, has, url } from '../lib/config';
 ---
 
 <section class="section" id="projects" data-reveal>
   <div class="container">
     <header class="section-head">
-      <span class="section-label"><span class="prompt">$</span> ls 03_projects/</span>
+      <span class="section-label"><span class="prompt">$</span> ls 05_projects/</span>
       <h2>Projects</h2>
       <p class="section-sub">Selected things I've built — more in the works.</p>
     </header>
@@ -43,6 +43,9 @@ import { site, has } from '../lib/config';
                   <li>{b}</li>
                 ))}
               </ul>
+              {has(proj.link) && (
+                <a class="project-link" href={url(proj.link)} target="_blank" rel="noopener noreferrer">view source ↗</a>
+              )}
             </article>
           );
         })

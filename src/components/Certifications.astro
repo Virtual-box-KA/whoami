@@ -5,30 +5,28 @@ import { site, has, url } from '../lib/config';
 <section class="section" id="certifications" data-reveal>
   <div class="container">
     <header class="section-head">
-      <span class="section-label"><span class="prompt">$</span> cat 05_certifications.md</span>
+      <span class="section-label"><span class="prompt">$</span> cat 07_certifications.md</span>
       <h2>Certifications</h2>
     </header>
 
-    <div class="certs-grid">
+    <ul class="badge-wall">
       {
-        site.certifications.map((cert) => {
-          const linkReady = has(cert.credentialUrl);
-          return (
-            <article class="cert-card">
-              <span class="cert-icon">AWS</span>
-              <h3>{cert.name}</h3>
-              <p class="cert-date">{cert.date}</p>
-              {linkReady ? (
-                <a class="cert-link" href={url(cert.credentialUrl)} target="_blank" rel="noopener noreferrer">
-                  view credential ↗
+        site.certifications.map((cert) => (
+          <li class="badge">
+            <span class="badge-issuer">{cert.issuer}</span>
+            <strong class="badge-code">{cert.code}</strong>
+            <h3 class="badge-name">{cert.name}</h3>
+            <div class="badge-foot">
+              <span>{cert.date}</span>
+              {has(cert.credentialUrl) && (
+                <a href={url(cert.credentialUrl)} target="_blank" rel="noopener noreferrer" aria-label={`Verify ${cert.name}`}>
+                  Verify ↗
                 </a>
-              ) : (
-                <span class="cert-link stub">add credential link in site.config.json</span>
               )}
-            </article>
-          );
-        })
+            </div>
+          </li>
+        ))
       }
-    </div>
+    </ul>
   </div>
 </section>

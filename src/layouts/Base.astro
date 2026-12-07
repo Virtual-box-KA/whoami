@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, has, url } from '../lib/config';
+import { site, has, url, asset } from '../lib/config';
 
 interface Props {
   title?: string;
@@ -32,15 +32,16 @@ const accentCss = `:root{--accent:${accentDark};} :root[data-theme='light']{--ac
 // Base path so nav links resolve to the homepage root, not /admin/.
 const base = import.meta.env.BASE_URL || '/';
 
+// Listed in the same order as the sections on the page.
 const navItems = [
-  { href: `${base}#about`, label: 'About', num: '01' },
-  { href: `${base}#experience`, label: 'Experience', num: '02' },
-  { href: `${base}#projects`, label: 'Projects', num: '03' },
-  { href: `${base}#patent`, label: 'Publications', num: '04' },
-  { href: `${base}#skills`, label: 'Skills', num: '05' },
-  { href: `${base}#certifications`, label: 'Certifications', num: '06' },
-  { href: `${base}#contact`, label: 'Contact', num: '07' }
-];
+  ['about', 'About'],
+  ['skills', 'Skills'],
+  ['experience', 'Experience'],
+  ['projects', 'Projects'],
+  ['patent', 'Publications'],
+  ['certifications', 'Certifications'],
+  ['contact', 'Contact']
+].map(([id, label], i) => ({ href: `${base}#${id}`, label, num: String(i + 1).padStart(2, '0') }));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -69,9 +70,9 @@ const jsonLd = {
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
     <meta name="author" content={fullName} />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#0a0a0a" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -82,7 +83,7 @@ const jsonLd = {
     {ogImage && <meta property="og:image" content={ogImage} />}
 
     <!-- Twitter -->
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
@@ -135,6 +136,16 @@ const jsonLd = {
               ))
             }
           </ul>
+          <span class="sponsor-btn">
+            <iframe
+              src="https://github.com/sponsors/Virtual-box-KA/button"
+              title="Sponsor Virtual-box-KA"
+              height="32"
+              width="114"
+              style="border: 0; border-radius: 6px;"
+              loading="lazy"
+            ></iframe>
+          </span>
           <button
             class="theme-toggle"
             id="theme-toggle"
@@ -261,7 +272,7 @@ const jsonLd = {
         revealEls.forEach((el) => io.observe(el));
       }
 
-      // Terminal easter egg: type "hire" or Konami code
+      // Terminal easter egg: Konami code
       const toast = document.getElementById('terminal-toast');
       const toastClose = document.getElementById('toast-close');
       let hideTimer;
@@ -275,7 +286,6 @@ const jsonLd = {
         toastClose.addEventListener('click', () => toast.classList.remove('show'));
       }
 
-      const HIRE = 'hire';
       const KONAMI = 'arrowuparrowuparrowdownarrowdownarrowleftarrowrightarrowleftarrowrightba';
       let buf = '';
       let lastKey = 0;
@@ -289,7 +299,7 @@ const jsonLd = {
         lastKey = now;
         buf += (e.key || '').toLowerCase();
         if (buf.length > 60) buf = buf.slice(-60);
-        if (buf.endsWith(HIRE) || buf.endsWith(KONAMI)) {
+        if (buf.endsWith(KONAMI)) {
           buf = '';
           showEgg();
         }

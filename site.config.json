@@ -3,8 +3,8 @@
     "title": "Keshav Agarwal — Cybersecurity, Forensics & Cloud",
     "description": "Portfolio of Keshav Agarwal, a third-year B.Tech (CSE, AI & ML) student building forensic tools, secure infrastructure and cloud systems. Open to internships in cybersecurity, networking, forensics and cloud engineering.",
     "siteUrl": "https://example.com",
-    "accent": "#4ade80",
-    "accentOnLight": "#16a34a"
+    "accent": "#c5f04a",
+    "accentOnLight": "#46690a"
   },
   "personal": {
     "fullName": "Keshav Agarwal",
@@ -16,7 +16,7 @@
     "showPhone": false,
     "linkedin": "https://linkedin.com/in/ka0211/",
     "github": "https://github.com/Virtual-box-KA/",
-    "photo": "/photo.jpg",  
+    "photo": "/photo.jpg",
     "resume": "/resume.pdf",
     "pitch": "Third-year B.Tech (CSE, AI & ML) student building forensic tools, secure infrastructure and cloud systems."
   },
@@ -25,7 +25,12 @@
     "city": "Ghaziabad",
     "degree": "B.Tech CSE (AI & ML)",
     "period": "Sep 2024 — May 2028",
-    "coursework": ["Machine Learning", "Computer Networks", "Operating Systems", "Data Structures"]
+    "coursework": [
+      "Machine Learning",
+      "Computer Networks",
+      "Operating Systems",
+      "Data Structures"
+    ]
   },
   "about": {
     "paragraphs": [
@@ -34,8 +39,16 @@
       "Currently open to internships in cybersecurity, networking, forensics and cloud engineering."
     ],
     "quickFacts": [
-      { "label": "CGPA", "value": "8.45 / 10", "note": "up to 4th semester" },
-      { "label": "Scholar", "value": "Reliance Foundation Undergraduate Scholar", "note": "2024-25 cohort — one of 5,000 selected nationwide" }
+      {
+        "label": "CGPA",
+        "value": "8.45 / 10",
+        "note": "up to 4th semester"
+      },
+      {
+        "label": "Scholar",
+        "value": "Reliance Foundation Undergraduate Scholar",
+        "note": "2024-25 cohort — one of 5,000 selected nationwide"
+      }
     ]
   },
   "experience": [
@@ -86,7 +99,12 @@
   "projects": [
     {
       "name": "ATLAS — Forensic Evidence Indexing & Search Platform",
-      "tech": ["Go", "SQLite", "Libewf", "ONNX"],
+      "tech": [
+        "Go",
+        "SQLite",
+        "Libewf",
+        "ONNX"
+      ],
       "period": "Jun 2026 — Oct 2026",
       "link": "{{ATLAS_REPO_URL}}",
       "bullets": [
@@ -97,7 +115,10 @@
     },
     {
       "name": "{{OPTIONAL_PROJECT_2}}",
-      "tech": ["FastAPI", "Role-based access"],
+      "tech": [
+        "FastAPI",
+        "Role-based access"
+      ],
       "period": "",
       "link": "{{PROJECT_2_URL}}",
       "bullets": [
@@ -112,30 +133,138 @@
     "description": "A decentralized file-sharing system using IPv6, with adaptive peer nodes, prefix-based locality rings and efficient content discovery for secure, scalable, serverless file transfers."
   },
   "skills": [
-    { "group": "Languages", "items": ["Java", "Python", "C/C++", "SQL (Postgres)", "Go", "Bash"] },
-    { "group": "Frameworks", "items": ["Socket.IO", "FastAPI"] },
-    { "group": "Networking & Infrastructure", "items": ["Proxmox VE", "OPNsense", "Juniper", "VLANs", "Inter-VLAN Routing", "NAT", "DHCP"] },
-    { "group": "Cloud", "items": ["AWS"], "joke": "did you terminate your EC2 instance?" },
-    { "group": "Developer Tools", "items": ["Git", "Docker", "VS Code", "PyCharm", "IntelliJ", "Kali Linux"] },
-    { "group": "Security", "items": ["OSINT", "VAPT", "Network Pentesting", "Ethical Hacking", "Windows Forensics", "Email Forensics"] },
-    { "group": "DFIR", "items": ["FTK Imager", "UFED", "Oxygen", "MOBILedit Forensics", "Autopsy", "Network Forensics", "Volatility", "Redline"] }
+    {
+      "group": "Security",
+      "items": [
+        "OSINT",
+        "VAPT",
+        "Network Pentesting",
+        "Ethical Hacking",
+        "Nmap",
+        "Wireshark",
+        "Burp Suite",
+        "Metasploit"
+      ]
+    },
+    {
+      "group": "Forensics",
+      "items": [
+        "FTK Imager",
+        "UFED",
+        "Oxygen",
+        "MOBILedit",
+        "Autopsy",
+        "Volatility",
+        "Redline",
+        "Windows Forensics",
+        "Email Forensics",
+        "Network Forensics"
+      ]
+    },
+    {
+      "group": "Networking",
+      "items": [
+        "TCP/IP",
+        "DNS",
+        "HTTP/S",
+        "Kerberos",
+        "VLANs",
+        "Inter-VLAN Routing",
+        "NAT",
+        "DHCP"
+      ]
+    },
+    {
+      "group": "Cloud & Infra",
+      "items": [
+        "AWS",
+        "Docker",
+        "Proxmox VE",
+        "OPNsense",
+        "Juniper",
+        "Linux",
+        "Kali Linux"
+      ],
+      "joke": "did you terminate your EC2 instance?"
+    },
+    {
+      "group": "Code",
+      "items": [
+        "Python",
+        "Go",
+        "Java",
+        "C/C++",
+        "SQL (Postgres)",
+        "Bash",
+        "FastAPI",
+        "Socket.IO"
+      ]
+    },
+    {
+      "group": "Dev Tools",
+      "items": [
+        "Git",
+        "VS Code",
+        "PyCharm",
+        "IntelliJ"
+      ]
+    },
+    {
+      "group": "Cryptography",
+      "items": [
+        "AES",
+        "RSA",
+        "Hashing",
+        "Key Exchange"
+      ]
+    }
   ],
   "certifications": [
-    { "name": "AWS Certified Solutions Architect — Associate", "date": "May 2026", "credentialUrl": "{{AWS_SAA_CREDENTIAL_URL}}" },
-    { "name": "AWS Certified Cloud Practitioner", "date": "Nov 2025", "credentialUrl": "{{AWS_CCP_CREDENTIAL_URL}}" }
+    {
+      "code": "SAA",
+      "issuer": "Amazon Web Services",
+      "name": "AWS Certified Solutions Architect — Associate",
+      "date": "May 2026",
+      "credentialUrl": "{{AWS_SAA_CREDENTIAL_URL}}"
+    },
+    {
+      "code": "CCP",
+      "issuer": "Amazon Web Services",
+      "name": "AWS Certified Cloud Practitioner",
+      "date": "Nov 2025",
+      "credentialUrl": "{{AWS_CCP_CREDENTIAL_URL}}"
+    }
   ],
   "achievements": [
-    { "title": "Winner, Offline Attack-Defence CTF", "org": "KIET Deemed to be University", "date": "Sep 2025" },
-    { "title": "Best Project Award", "org": "Dept. of CSE (AI&ML), KIET Deemed to be University", "date": "Sep 2025" },
-    { "title": "Winner, Innotech'25 Tech Fest (Departmental Round), KIET Deemed to be University", "org": "", "date": "Nov 2025" },
-    { "title": "4th of 100, CTF at Amroha Police Cyber Security Internship Program", "org": "", "date": "Jun 2025" }
+    {
+      "title": "Winner, Offline Attack-Defence CTF",
+      "org": "KIET Deemed to be University",
+      "date": "Sep 2025"
+    },
+    {
+      "title": "Best Project Award",
+      "org": "Dept. of CSE (AI&ML), KIET Deemed to be University",
+      "date": "Sep 2025"
+    },
+    {
+      "title": "Winner, Innotech'25 Tech Fest (Departmental Round), KIET Deemed to be University",
+      "org": "",
+      "date": "Nov 2025"
+    },
+    {
+      "title": "4th of 100, CTF at Amroha Police Cyber Security Internship Program",
+      "org": "",
+      "date": "Jun 2025"
+    }
   ],
   "leadership": [
     {
       "role": "Volunteer / Operator",
       "org": "BSides Delhi",
       "period": "Oct 2026 — Present",
-      "bullets": ["Supported event operations, coordination and sponsorship management for the cybersecurity community."]
+      "bullets": [
+        "Supported event operations, coordination and sponsorship management for the cybersecurity community."
+      ]
     },
     {
       "role": "President",
